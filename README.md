@@ -53,6 +53,8 @@ python main.py --config ./config/RawGATST_baseline.conf
 ### Pre-trained models
 We provide pre-trained AASIST and AASIST-L.
 
+The model returns two logits per utterance: index 0 = spoof, index 1 = bona fide. The evaluation score is `batch_out[:, 1]`, so a higher score means more likely bona fide (`softmax(dim=-1)[:, 1]` gives P(bona fide)).
+
 To evaluate AASIST [1]:
 - It shows `EER: 0.83%`, `min t-DCF: 0.0275`
 ```
